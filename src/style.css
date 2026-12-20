@@ -1,0 +1,332 @@
+/* 掌上主机 · Web GBA —— 深色复古掌机风 */
+
+:root {
+	--bg: #17140f;
+	--bg-elevated: #221d15;
+	--line: #3a3327;
+	--ink: #f4eee1;
+	--ink-2: #cfc6b4;
+	--muted: #8f8574;
+	--accent: #d9542b;
+	--accent-soft: rgba(217, 84, 43, 0.16);
+	--green: #5cb85c;
+	--radius: 14px;
+	--font-mono: ui-monospace, 'Cascadia Code', Consolas, monospace;
+}
+
+* {
+	box-sizing: border-box;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+	min-height: 100%;
+	background: var(--bg);
+	color: var(--ink);
+	font-family:
+		system-ui,
+		-apple-system,
+		'Segoe UI',
+		'PingFang SC',
+		'Microsoft YaHei',
+		sans-serif;
+}
+
+/* ---------- 头尾 ---------- */
+
+.site-header {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 2.2rem 1rem 1.2rem;
+}
+
+.brand {
+	display: flex;
+	align-items: center;
+	gap: 0.9rem;
+}
+
+.brand-mark {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 52px;
+	height: 52px;
+	border: 2px solid var(--accent);
+	border-radius: 14px;
+	background: var(--accent-soft);
+	color: var(--accent);
+	font-size: 1.5rem;
+}
+
+.brand h1 {
+	margin: 0;
+	font-size: 1.35rem;
+	letter-spacing: 0.02em;
+}
+
+.brand p {
+	margin: 0.15rem 0 0;
+	color: var(--muted);
+	font-size: 0.72rem;
+	letter-spacing: 0.08em;
+}
+
+.site-footer {
+	padding: 2.5rem 1rem 2rem;
+	color: var(--muted);
+	font-size: 0.72rem;
+	text-align: center;
+}
+
+.site-footer a {
+	color: var(--ink-2);
+}
+
+/* ---------- 主区 ---------- */
+
+.wrap {
+	max-width: 720px;
+	margin: 0 auto;
+	padding: 0 1.2rem;
+}
+
+/* ---------- 拖入区 ---------- */
+
+.dropzone {
+	padding: 2.4rem 1.4rem;
+	border: 2px dashed var(--line);
+	border-radius: var(--radius);
+	background: var(--bg-elevated);
+	text-align: center;
+	cursor: pointer;
+	transition:
+		border-color 0.2s,
+		background 0.2s;
+}
+
+.dropzone:hover,
+.dropzone:focus-visible,
+.dropzone.dragging {
+	border-color: var(--accent);
+	background: var(--accent-soft);
+	outline: none;
+}
+
+.drop-title {
+	margin: 0 0 0.7rem;
+	font-size: 1rem;
+	font-weight: 700;
+}
+
+.drop-sub {
+	margin: 0;
+	color: var(--muted);
+	font-size: 0.74rem;
+	line-height: 1.7;
+}
+
+/* ---------- 游戏库 ---------- */
+
+.lib-head {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	margin: 2rem 0 1rem;
+}
+
+.lib-head h2 {
+	margin: 0;
+	font-size: 1.1rem;
+}
+
+.lib-count {
+	color: var(--muted);
+	font-family: var(--font-mono);
+	font-size: 0.72rem;
+}
+
+.lib-empty {
+	padding: 2rem 0;
+	color: var(--muted);
+	font-size: 0.85rem;
+	text-align: center;
+}
+
+.rom-grid {
+	display: flex;
+	flex-direction: column;
+	gap: 0.8rem;
+	padding-bottom: 2rem;
+}
+
+.rom-card {
+	display: flex;
+	align-items: center;
+	gap: 1rem;
+	padding: 0.9rem 1rem;
+	border: 1px solid var(--line);
+	border-radius: var(--radius);
+	background: var(--bg-elevated);
+	transition: border-color 0.2s;
+}
+
+.rom-card:hover {
+	border-color: var(--accent);
+}
+
+.rom-screen {
+	display: flex;
+	flex-shrink: 0;
+	align-items: center;
+	justify-content: center;
+	width: 56px;
+	height: 38px;
+	border: 1px solid var(--line);
+	border-radius: 6px;
+	background: #0f2b1e;
+	color: var(--green);
+	font-size: 0.8rem;
+}
+
+.rom-meta {
+	flex: 1;
+	min-width: 0;
+}
+
+.rom-name {
+	margin: 0;
+	overflow: hidden;
+	font-size: 0.92rem;
+	font-weight: 700;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+}
+
+.rom-sub {
+	margin: 0.25rem 0 0;
+	color: var(--muted);
+	font-size: 0.72rem;
+}
+
+.rom-actions {
+	display: flex;
+	flex-shrink: 0;
+	gap: 0.5rem;
+}
+
+/* ---------- 按钮 ---------- */
+
+.btn {
+	padding: 0.42rem 0.95rem;
+	border: 1px solid var(--line);
+	border-radius: 999px;
+	background: transparent;
+	color: var(--ink-2);
+	font-size: 0.76rem;
+	cursor: pointer;
+	transition:
+		color 0.15s,
+		border-color 0.15s,
+		background 0.15s;
+}
+
+.btn:hover {
+	color: var(--ink);
+	border-color: var(--accent);
+}
+
+.btn-primary {
+	border-color: var(--accent);
+	background: var(--accent);
+	color: #fff;
+}
+
+.btn-primary:hover {
+	filter: brightness(1.12);
+	color: #fff;
+}
+
+/* ---------- 游玩页 ---------- */
+
+.player-bar {
+	position: sticky;
+	top: 0;
+	z-index: 10;
+	display: flex;
+	align-items: center;
+	gap: 1rem;
+	padding: 0.7rem 1.2rem;
+	border-bottom: 1px solid var(--line);
+	background: rgba(23, 20, 15, 0.92);
+	backdrop-filter: blur(6px);
+}
+
+.player-title {
+	overflow: hidden;
+	font-size: 0.88rem;
+	font-weight: 700;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+}
+
+.player-hint {
+	margin-left: auto;
+	color: var(--muted);
+	font-size: 0.68rem;
+}
+
+@media (max-width: 640px) {
+	.player-hint {
+		display: none;
+	}
+}
+
+.player-stage {
+	position: relative;
+	max-width: 960px;
+	margin: 0 auto;
+}
+
+#game {
+	min-height: 60vh;
+}
+
+.player-loading {
+	position: absolute;
+	inset: 0;
+	z-index: 5;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 1rem;
+	background: var(--bg);
+	color: var(--muted);
+	font-size: 0.8rem;
+	pointer-events: none;
+}
+
+.loading-spin {
+	width: 34px;
+	height: 34px;
+	border: 3px solid var(--line);
+	border-top-color: var(--accent);
+	border-radius: 50%;
+	animation: spin 0.9s linear infinite;
+}
+
+@keyframes spin {
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+.player-missing {
+	padding-top: 5rem;
+	color: var(--muted);
+	text-align: center;
+}
