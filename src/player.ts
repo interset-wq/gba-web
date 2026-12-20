@@ -37,8 +37,8 @@ export async function renderPlayer(root: HTMLElement, id: string): Promise<void>
 			<span class="player-title">${title}</span>
 			<span class="player-hint">即时存档 / 读档 / 金手指在模拟器菜单（▶ 旁的设置按钮）</span>
 		</div>
-		<main class="player-stage">
-			<div id="game"></div>
+		<main class="player-stage" id="player-stage">
+			<div id="game" tabindex="-1"></div>
 			<div class="player-loading" id="player-loading">
 				<span class="loading-spin"></span>
 				<p>正在加载模拟器核心（首次约 3–6 MB，之后有缓存）…</p>
@@ -47,6 +47,10 @@ export async function renderPlayer(root: HTMLElement, id: string): Promise<void>
 	`;
 
 	root.querySelector('#btn-back')!.addEventListener('click', goHome);
+	root.querySelector('#player-stage')!.addEventListener('mousedown', () => {
+		// 点击舞台内任意位置（含 EJS 菜单按钮）后，把焦点拉回游戏容器
+		setTimeout(focusGameArea, 0);
+	});
 
 	setEjsConfig({
 		EJS_player: '#game',
@@ -62,6 +66,7 @@ export async function renderPlayer(root: HTMLElement, id: string): Promise<void>
 		},
 		EJS_onGameStart: () => {
 			root.querySelector('#player-loading')?.remove();
+			focusGameArea();
 		},
 	});
 
@@ -69,6 +74,14 @@ export async function renderPlayer(root: HTMLElement, id: string): Promise<void>
 	loader.src = `${EJS_DATA}loader.js`;
 	loader.async = true;
 	document.body.appendChild(loader);
+}
+
+/** EmulatorJS 的键盘监听绑在 .ejs_parent 上：必须让焦点落进该容器，按键才生效 */
+function focusGameArea(): void {
+	const parent = document.querySelector('#game .ejs_parent') as HTMLElement | null;
+	if (!parent) return;
+	parent.tabIndex = -1; // 使其可聚焦：点击画布时浏览器会自动聚焦最近的可聚焦祖先
+	parent.focus();
 }
 
 /** EmulatorJS 无法安全地在页面内销毁，返回游戏库时整页刷新 */

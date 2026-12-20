@@ -287,12 +287,25 @@ body {
 
 .player-stage {
 	position: relative;
-	max-width: 960px;
-	margin: 0 auto;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	height: calc(100dvh - 53px);
 }
 
+/* GBA 画幅为 3:2：容器高度贴满剩余视口，宽度按 3:2 反推并在超宽时封顶 */
 #game {
-	min-height: 60vh;
+	height: 100%;
+	width: auto;
+	aspect-ratio: 3 / 2;
+	max-width: 100%;
+	outline: none;
+}
+
+#game canvas {
+	width: 100%;
+	height: 100%;
+	image-rendering: pixelated;
 }
 
 .player-loading {
